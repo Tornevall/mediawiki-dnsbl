@@ -72,3 +72,9 @@
   consuming site through a pinned independent clone or submodule; do not copy
   extension source into the site's history.
 - No production activation or release claim until the release gates pass.
+
+## Implementation-specific safeguards
+
+- Preserve the MIT license; no WordPress GPL source was copied. Use documented Tornevall abuse bits only; generic policies must classify dynamic-only responses separately.
+- Keep provider display labels public and never expose keyed query zones or resolver credentials.
+- Run `php tests/run.php` and PHP lint before proposing changes. Do not equate unit verification with the full release gates.

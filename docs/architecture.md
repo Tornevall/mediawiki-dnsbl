@@ -1,8 +1,6 @@
 # Proposed architecture
 
-This is a design document, not a description of implemented functionality.
-Concrete class names and configuration keys will be introduced by the linked
-implementation tasks.
+This document records the design and release gates. The initial implementation in PR #12 introduces `Resolver`, `Policy`, `Service`, `RegistrationProvider`, `SpecialStatus`, and `Hooks`. Configuration is documented in the README. Integration and deployment validation remain separate.
 
 ## Request flow
 
@@ -88,3 +86,7 @@ Review the WordPress implementation before reusing algorithms and verify its
 licensing before copying source. Record exact references in issue #3. Use fake
 resolvers, provider fixtures, isolated captcha test configuration and MediaWiki
 integration tests. See [ROADMAP.md](../ROADMAP.md) for the release gates.
+
+## Initial implementation verification
+
+The WordPress reference was reviewed at commit `6f111783cfc14f638acc58ca42c38a857952c44d` (GPLv2 or later, declared in `readme.txt`). The paths reviewed were `includes/class-dnsbl-plugin.php` (defaultResolvers, defaultFlagMap, defaultSelectedFlags, reverseIp, resolveAddr, buildLookupResult) and `docs/deprecated-dnsbl-bit-1.md`. See the [WordPress repository](https://github.com/Tornevall/tornevall-wp-dnsbl), [Tornevall flag documentation](https://tools.tornevall.net/docs/dnsbl-api), and [Spamhaus DNSBL usage](https://www.spamhaus.org/faqs/dnsbl-usage/). The implementation uses independently written code, no copied GPL source, and a conservative abuse-only Tornevall mask of 76.

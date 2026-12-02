@@ -1,0 +1,28 @@
+{
+  "@metadata": {
+    "authors": [
+      "Thomas Tornevall"
+    ]
+  },
+  "tornevalldnsbl-desc": "Provider-specific DNSBL account registration protection",
+  "dnsblstatus": "DNSBL status",
+  "right-dnsbl-bypass": "Bypass DNSBL registration checks",
+  "action-dnsbl-bypass": "bypass DNSBL registration checks",
+  "tornevalldnsbl-footer-active": "DNSBL protection: active",
+  "tornevalldnsbl-footer-disabled": "DNSBL protection: off",
+  "tornevalldnsbl-your-ip": "Your IP address: $1",
+  "tornevalldnsbl-registration-blocked": "Account creation is restricted by this site's DNSBL policy. See [[Special:DNSBLStatus|DNSBL status]] for details.",
+  "tornevalldnsbl-summary-disabled": "DNSBL protection is disabled.",
+  "tornevalldnsbl-summary-active": "DNSBL checks do not currently prevent your registration. Other site rules still apply.",
+  "tornevalldnsbl-summary-error": "One or more DNSBL checks could not be completed. Lookup failures do not block registration.",
+  "tornevalldnsbl-summary-blocked": "An explicitly configured abuse listing prevents registration.",
+  "tornevalldnsbl-summary-exempt": "Your address or permissions are exempt from DNSBL checks.",
+  "tornevalldnsbl-result-clear": "No A listing returned",
+  "tornevalldnsbl-result-error": "Lookup or provider error",
+  "tornevalldnsbl-result-unknown": "Unrecognized response; not blocking",
+  "tornevalldnsbl-result-listed": "Informational listing; not blocking",
+  "tornevalldnsbl-result-policy": "Dynamic/policy range; not blocking",
+  "tornevalldnsbl-result-blocked": "Configured abuse listing; blocks registration",
+  "tornevalldnsbl-footer-misconfigured": "DNSBL protection: configuration error",
+  "tornevalldnsbl-summary-misconfigured": "DNSBL protection is misconfigured. It does not currently prevent registration."
+}

@@ -2,8 +2,7 @@
 
 Tracking issue: [#2](https://github.com/Tornevall/mediawiki-dnsbl/issues/2).
 
-The implementation has not started. Every task below is open and has explicit
-acceptance criteria in GitHub. P0 denotes a correctness or foundation blocker;
+The initial implementation is proposed in [PR #12](https://github.com/Tornevall/mediawiki-dnsbl/pull/12), linked to #1. The tasks below remain open until their individual acceptance criteria are verified. P0 denotes a correctness or foundation blocker;
 P1 denotes a required integration or delivery feature for this first release.
 
 | Priority | Task | Dependencies |
@@ -42,4 +41,4 @@ task consolidates release evidence rather than postponing tests until the end.
 - Public source and release artifacts contain no production credentials.
 - A generic MediaWiki installation works independently of the deployment site.
 
-Creating this roadmap and these issues does not mean those gates have passed.
+The first implementation and deterministic checks do not establish that the integration and deployment gates have passed.
