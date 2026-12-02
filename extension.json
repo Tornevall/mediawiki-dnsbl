@@ -10,7 +10,9 @@
   "type": "antispam",
   "requires": {
     "MediaWiki": ">= 1.43",
-    "PHP": ">= 8.3"
+    "platform": {
+      "php": ">= 8.3"
+    }
   },
   "AutoloadNamespaces": {
     "MediaWiki\\Extension\\TornevallDNSBL\\": "includes/"
@@ -55,7 +57,7 @@
           "blockMask": 76
         }
       ],
-      "merge_strategy": "replace"
+      "merge_strategy": "provide_default"
     },
     "TornevallDNSBLResolver": {
       "value": ""
@@ -65,7 +67,7 @@
     },
     "TornevallDNSBLAllowlist": {
       "value": [],
-      "merge_strategy": "replace"
+      "merge_strategy": "provide_default"
     }
   },
   "manifest_version": 2
