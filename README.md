@@ -45,7 +45,7 @@ The footer links to Special:DNSBLStatus, which shows only the current request IP
 
 ## Verification
 
-Run `php tests/run.php` and PHP lint. Before enabling on production, verify MediaWiki boot, web and API registration with controlled fixtures and no real accounts, ConfirmEdit coexistence, and actual status-page headers through the reverse proxy. Test your selected providers with their documented test addresses; the regression suite does not contact live providers.
+Run `php tests/service.php` (includes the policy/resolver suite and isolated MediaWiki service doubles) and PHP lint. Before enabling on production, verify MediaWiki boot, web and API registration with controlled fixtures and no real accounts, ConfirmEdit coexistence, and actual status-page headers through the reverse proxy. Test your selected providers with their documented test addresses; the regression suite does not contact live providers.
 
 ## Rollout and rollback
 

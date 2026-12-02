@@ -15,5 +15,5 @@ jobs:
           php-version: '8.3'
           coverage: none
       - run: find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l
-      - run: php tests/run.php
+      - run: php tests/service.php
       - run: python3 -m json.tool extension.json > /dev/null && python3 -m json.tool i18n/en.json > /dev/null && python3 -m json.tool i18n/sv.json > /dev/null
