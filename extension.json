@@ -1,0 +1,72 @@
+{
+  "name": "TornevallDNSBL",
+  "version": "0.1.0",
+  "author": [
+    "Thomas Tornevall"
+  ],
+  "url": "https://github.com/Tornevall/mediawiki-dnsbl",
+  "descriptionmsg": "tornevalldnsbl-desc",
+  "license-name": "MIT",
+  "type": "antispam",
+  "requires": {
+    "MediaWiki": ">= 1.43",
+    "PHP": ">= 8.3"
+  },
+  "AutoloadNamespaces": {
+    "MediaWiki\\Extension\\TornevallDNSBL\\": "includes/"
+  },
+  "MessagesDirs": {
+    "TornevallDNSBL": [
+      "i18n"
+    ]
+  },
+  "SpecialPages": {
+    "DNSBLStatus": "MediaWiki\\Extension\\TornevallDNSBL\\SpecialStatus"
+  },
+  "AuthManagerAutoConfig": {
+    "preauth": {
+      "TornevallDNSBL": {
+        "class": "MediaWiki\\Extension\\TornevallDNSBL\\RegistrationProvider",
+        "sort": 5
+      }
+    }
+  },
+  "Hooks": {
+    "SkinAddFooterLinks": "MediaWiki\\Extension\\TornevallDNSBL\\Hooks::onSkinAddFooterLinks"
+  },
+  "AvailableRights": [
+    "dnsbl-bypass"
+  ],
+  "GroupPermissions": {
+    "sysop": {
+      "dnsbl-bypass": true
+    }
+  },
+  "config": {
+    "TornevallDNSBLEnabled": {
+      "value": false
+    },
+    "TornevallDNSBLProviders": {
+      "value": [
+        {
+          "name": "Tornevall Networks",
+          "zone": "dnsbl.tornevall.org",
+          "type": "tornevall",
+          "blockMask": 76
+        }
+      ],
+      "merge_strategy": "replace"
+    },
+    "TornevallDNSBLResolver": {
+      "value": ""
+    },
+    "TornevallDNSBLTimeoutMs": {
+      "value": 750
+    },
+    "TornevallDNSBLAllowlist": {
+      "value": [],
+      "merge_strategy": "replace"
+    }
+  },
+  "manifest_version": 2
+}

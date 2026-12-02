@@ -1,0 +1,26 @@
+{
+  "@metadata": {
+    "authors": [
+      "Thomas Tornevall"
+    ]
+  },
+  "tornevalldnsbl-desc": "Leverantörsspecifikt DNSBL-skydd vid kontoregistrering",
+  "dnsblstatus": "DNSBL-status",
+  "right-dnsbl-bypass": "Undanta från DNSBL-kontroller vid registrering",
+  "action-dnsbl-bypass": "undanta från DNSBL-kontroller",
+  "tornevalldnsbl-footer-active": "DNSBL-skydd: aktivt",
+  "tornevalldnsbl-footer-disabled": "DNSBL-skydd: avstängt",
+  "tornevalldnsbl-your-ip": "Din IP-adress: $1",
+  "tornevalldnsbl-registration-blocked": "Kontoskapande begränsas av webbplatsens DNSBL-policy. Se [[Special:DNSBLStatus|DNSBL-status]] för detaljer.",
+  "tornevalldnsbl-summary-disabled": "DNSBL-skyddet är avstängt.",
+  "tornevalldnsbl-summary-active": "DNSBL-kontrollerna hindrar för närvarande inte din registrering. Övriga regler gäller fortfarande.",
+  "tornevalldnsbl-summary-error": "En eller flera DNSBL-kontroller kunde inte slutföras. Uppslagsfel blockerar inte registrering.",
+  "tornevalldnsbl-summary-blocked": "En uttryckligen konfigurerad missbrukslistning hindrar registrering.",
+  "tornevalldnsbl-summary-exempt": "Din adress eller behörighet är undantagen från DNSBL-kontroll.",
+  "tornevalldnsbl-result-clear": "Ingen A-listning returnerad",
+  "tornevalldnsbl-result-error": "Uppslags- eller leverantörsfel",
+  "tornevalldnsbl-result-unknown": "Okänt svar; blockerar inte",
+  "tornevalldnsbl-result-listed": "Informationslistning; blockerar inte",
+  "tornevalldnsbl-result-policy": "Dynamiskt intervall eller policylistning; blockerar inte",
+  "tornevalldnsbl-result-blocked": "Konfigurerad missbrukslistning; blockerar registrering"
+}
