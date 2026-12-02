@@ -42,7 +42,7 @@ final class Service {
         foreach (array_slice($providers, 0, 4) as $provider) {
             $provider = is_array($provider) ? $provider : [];
             $zone = strtolower((string)($provider['zone'] ?? ''));
-            $name = (string)($provider['name'] ?? $zone);
+            $name = (string)($provider['name'] ?? ('DNSBL #' . (count($rows) + 1)));
             $answers = null;
             $valid = Policy::zone($zone) && in_array($provider['type'] ?? '', ['tornevall', 'codes'], true);
             // Tornevall bitmask semantics are only known for documented Tornevall zones.

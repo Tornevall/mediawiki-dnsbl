@@ -15,7 +15,7 @@ The default provider is dnsbl.tornevall.org. Its default mask is 76 (4 phishing,
 
 ## Multiple providers
 
-Replace the entire provider list in LocalSettings.php. Up to four providers are queried sequentially. For a provider with documented exact codes use type codes; do not configure a list whose abuse and dynamic ranges cannot be distinguished. Example policy structure using a reserved illustrative zone (replace with an authorized real provider and its documented codes):
+Replace the entire provider list in LocalSettings.php. Use a public display label in name; never use credentials or a keyed DNS zone as the label. Up to four providers are queried sequentially. For a provider with documented exact codes use type codes; do not configure a list whose abuse and dynamic ranges cannot be distinguished. Example policy structure using a reserved illustrative zone (replace with an authorized real provider and its documented codes):
 
 ```php
 $wgTornevallDNSBLProviders = [
