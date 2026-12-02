@@ -29,7 +29,7 @@ $wgTornevallDNSBLAllowlist = ['192.0.2.5', '2001:db8::/32'];
 $wgTornevallDNSBLTimeoutMs = 750;
 ```
 
-The codes shown are illustrative of a provider with separate abuse and PBL codes. Dynamic/policy codes override overlapping abuse codes; a separate abuse response can still block. Unknown codes, non-loopback answers and 127.255.* error responses never block. For Spamhaus, see its [usage rules](https://www.spamhaus.org/faqs/dnsbl-usage/) and obtain the appropriate authorization before configuring any service. No third-party list is enabled by default.
+The codes shown are illustrative of a provider with separate abuse and PBL codes. An explicit policyCodes array is mandatory for generic blocking providers (empty only when the provider documents that it has no policy-range codes). Known Spamhaus PBL codes are protected even if misconfigured. Dynamic/policy codes override overlapping abuse codes; a separate abuse response can still block. Unknown codes, non-loopback answers and 127.255.* error responses never block. For Spamhaus, see its [usage rules](https://www.spamhaus.org/faqs/dnsbl-usage/) and obtain the appropriate authorization before configuring any service. No third-party list is enabled by default.
 
 The Tornevall bitmask is documented in [DNSBL API](https://tools.tornevall.net/docs/dnsbl-api). The [WordPress implementation](https://github.com/Tornevall/tornevall-wp-dnsbl) was a behavior reference; no code was copied.
 

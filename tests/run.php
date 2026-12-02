@@ -33,6 +33,8 @@ check(!Policy::classify($g, ['127.255.255.254'])['blocked'], 'provider error nev
 check(Policy::classify($g, ['127.0.0.64'])['state'] === 'unknown', 'provider-specific codes');
 check(Policy::classify($g, null)['state'] === 'error', 'failure');
 check(Policy::classify($g, [])['state'] === 'clear', 'negative response');
+check(!Policy::classify(['type' => 'codes', 'abuseCodes' => ['127.0.0.2']], ['127.0.0.2'])['blocked'], 'unclassified provider cannot block');
+check(!Policy::classify(['type' => 'codes', 'zone' => 'zen.spamhaus.org', 'policyCodes' => [], 'abuseCodes' => ['127.0.0.10']], ['127.0.0.10'])['blocked'], 'known Spamhaus PBL code cannot block');
 $q = Resolver::question('4.3.2.1.example.org');
 $header = static fn(int $flags, int $n): string => pack('nnnnnn', 123, $flags, 1, $n, 0, 0) . $q;
 $rr = "\xc0\x0c" . pack('nnNn', 1, 1, 60, 4) . inet_pton('127.0.0.64');

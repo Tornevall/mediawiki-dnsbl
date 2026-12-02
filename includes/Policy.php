@@ -96,9 +96,12 @@ final class Policy {
             } elseif (($provider['type'] ?? '') === 'codes') {
                 if (in_array($code, (array)($provider['errorCodes'] ?? []), true)) {
                     $state = 'error';
-                } elseif (in_array($code, (array)($provider['policyCodes'] ?? []), true)) {
+                } elseif (in_array($code, (array)($provider['policyCodes'] ?? []), true) ||
+                    (preg_match('/(?:^|\.)(?:spamhaus\.org|dq\.spamhaus\.net)$/D', strtolower((string)($provider['zone'] ?? ''))) &&
+                        in_array($code, ['127.0.0.10', '127.0.0.11'], true))) {
                     $state = 'policy';
-                } elseif (in_array($code, (array)($provider['abuseCodes'] ?? []), true)) {
+                } elseif (isset($provider['policyCodes']) && is_array($provider['policyCodes']) &&
+                    in_array($code, (array)($provider['abuseCodes'] ?? []), true)) {
                     $state = 'blocked';
                 } elseif (in_array($code, (array)($provider['infoCodes'] ?? []), true)) {
                     $state = 'listed';

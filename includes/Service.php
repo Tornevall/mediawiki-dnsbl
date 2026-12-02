@@ -64,7 +64,7 @@ final class Service {
                 }
             }
             $row = Policy::classify($provider, $answers);
-            if ($row['state'] === 'error') {
+            if (in_array($row['state'], ['error', 'unknown'], true)) {
                 // No visitor IP, DNS query or provider credentials in operational logs.
                 LoggerFactory::getInstance('TornevallDNSBL')->warning('DNSBL lookup or configuration error');
                 $error = true;
