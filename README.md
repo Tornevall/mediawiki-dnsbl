@@ -1,6 +1,8 @@
 # Tornevall Networks DNSBL for MediaWiki
 
-Standalone MIT extension for MediaWiki 1.43 and PHP 8.3+. Checks explicit account registration through AuthManager (web and API); does not change login, existing accounts or automatic external account provisioning. Complements ConfirmEdit. Disabled by default.
+Standalone MIT extension for MediaWiki 1.43 and PHP 8.3+. Checks explicit account registration through AuthManager (web and API); does not change login, existing accounts or automatic external account provisioning. Complements ConfirmEdit. Disabled by default. Initial implementation is under review; production release gates have not passed.
+
+Track release acceptance in [#2](https://github.com/Tornevall/mediawiki-dnsbl/issues/2), the [roadmap](ROADMAP.md), and [architecture](docs/architecture.md).
 
 ## Installation
 
@@ -15,7 +17,7 @@ The default provider is dnsbl.tornevall.org. Its default mask is 76 (4 phishing,
 
 ## Multiple providers
 
-Replace the entire provider list in LocalSettings.php. Use a public display label in name; never use credentials or a keyed DNS zone as the label. Up to four providers are queried sequentially. For a provider with documented exact codes use type codes; do not configure a list whose abuse and dynamic ranges cannot be distinguished. Example policy structure using a reserved illustrative zone (replace with an authorized real provider and its documented codes):
+Replace the entire provider list in LocalSettings.php. Use a public display label in name; never use credentials or a keyed DNS zone as the label. Up to four providers are queried sequentially. An empty, invalid or oversized enabled provider list is reported as misconfigured and fails open; the shared footer reflects configuration status while individual lookup errors appear on the private status page. For a provider with documented exact codes use type codes; do not configure a list whose abuse and dynamic ranges cannot be distinguished. Example policy structure using a reserved illustrative zone (replace with an authorized real provider and its documented codes):
 
 ```php
 $wgTornevallDNSBLProviders = [
@@ -44,3 +46,7 @@ The footer links to Special:DNSBLStatus, which shows only the current request IP
 ## Verification
 
 Run `php tests/run.php` and PHP lint. Before enabling on production, verify MediaWiki boot, web and API registration with controlled fixtures and no real accounts, ConfirmEdit coexistence, and actual status-page headers through the reverse proxy. Test your selected providers with their documented test addresses; the regression suite does not contact live providers.
+
+## Rollout and rollback
+
+Use a pinned independent clone or submodule, not a copy of the source into a site's history. Start with protection disabled, verify the status page and isolated registration fixtures, then enable only the reviewed provider policy. Roll back by setting `$wgTornevallDNSBLEnabled = false`; remove the extension load line if needed. Keep existing CAPTCHA configuration, spam filters and account throttling unchanged. ConfirmEdit/Turnstile configuration (including disabling incomplete keys without fallback) is the responsibility of the consuming site; this extension does not alter it.

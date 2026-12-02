@@ -8,16 +8,42 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Logger\LoggerFactory;
 
 final class Service {
-    public static function active(Config $config): bool {
-        return (bool)$config->get('TornevallDNSBLEnabled') &&
-            count((array)$config->get('TornevallDNSBLProviders')) > 0;
+    public static function configurationState(Config $config): string {
+        if (!$config->get('TornevallDNSBLEnabled')) {
+            return 'disabled';
+        }
+        $providers = $config->get('TornevallDNSBLProviders');
+        if (!is_array($providers) || !$providers || count($providers) > 4) {
+            return 'misconfigured';
+        }
+        foreach ($providers as $provider) {
+            if (!self::validProvider($provider)) {
+                return 'misconfigured';
+            }
+        }
+        return 'active';
     }
 
-    public static function inspect(Config $config, string $ip, bool $bypass = false): array {
-        $ip = Policy::normalizeIp($ip);
-        if (!self::active($config)) {
-            return ['state' => 'disabled', 'blocked' => false, 'rows' => []];
+    private static function validProvider($provider): bool {
+        if (!is_array($provider) || !is_string($provider['zone'] ?? null) ||
+            !Policy::zone($provider['zone'])) {
+            return false;
         }
+        if (($provider['type'] ?? '') === 'tornevall') {
+            return in_array(strtolower($provider['zone']),
+                ['dnsbl.tornevall.org', 'opm.tornevall.org', 'bl.fraudbl.org', 'ecom.fraudbl.org'], true);
+        }
+        return ($provider['type'] ?? '') === 'codes' &&
+            is_array($provider['policyCodes'] ?? null) && is_array($provider['abuseCodes'] ?? null);
+    }
+
+    public static function inspect(Config $config, string $ip, bool $bypass = false, ?callable $lookup = null): array {
+        $ip = Policy::normalizeIp($ip);
+        $state = self::configurationState($config);
+        if ($state !== 'active') {
+            return ['state' => $state, 'blocked' => false, 'rows' => []];
+        }
+        $lookup ??= [Resolver::class, 'query'];
         if ($ip === null) {
             return ['state' => 'error', 'blocked' => false, 'rows' => []];
         }
@@ -44,23 +70,15 @@ final class Service {
             $zone = strtolower((string)($provider['zone'] ?? ''));
             $name = (string)($provider['name'] ?? ('DNSBL #' . (count($rows) + 1)));
             $answers = null;
-            $valid = Policy::zone($zone) && in_array($provider['type'] ?? '', ['tornevall', 'codes'], true);
-            // Tornevall bitmask semantics are only known for documented Tornevall zones.
-            if (($provider['type'] ?? '') === 'tornevall' &&
-                !in_array($zone, ['dnsbl.tornevall.org', 'opm.tornevall.org', 'bl.fraudbl.org', 'ecom.fraudbl.org'], true)) {
-                $valid = false;
-            }
-            if ($valid) {
-                $key = $cache->makeKey('tornevall-dnsbl', 'a', hash_hmac('sha256', $server . '|' . $zone . '|' . $ip, $secret));
-                $cached = $secret !== '' ? $cache->get($key) : false;
-                if (is_array($cached)) {
-                    $answers = $cached['answers'];
-                } else {
-                    $answers = Resolver::query(Policy::reverse($ip) . '.' . $zone, $server,
-                        (int)$config->get('TornevallDNSBLTimeoutMs'));
-                    if ($secret !== '') {
-                        $cache->set($key, ['answers' => $answers], $answers === null ? 15 : 60);
-                    }
+            $key = $cache->makeKey('tornevall-dnsbl', 'a-v1', hash_hmac('sha256', $server . '|' . $zone . '|' . $ip, $secret));
+            $cached = $secret !== '' ? $cache->get($key) : false;
+            if (is_array($cached) && array_key_exists('answers', $cached)) {
+                $answers = $cached['answers'];
+            } else {
+                $answers = $lookup(Policy::reverse($ip) . '.' . $zone, $server,
+                    (int)$config->get('TornevallDNSBLTimeoutMs'));
+                if ($secret !== '') {
+                    $cache->set($key, ['answers' => $answers], $answers === null ? 15 : 60);
                 }
             }
             $row = Policy::classify($provider, $answers);
@@ -71,10 +89,6 @@ final class Service {
             }
             $rows[] = ['name' => $name] + $row;
             $blocked = $blocked || $row['blocked'];
-        }
-        if (count($providers) > 4) {
-            $error = true;
-            LoggerFactory::getInstance('TornevallDNSBL')->warning('DNSBL provider limit exceeded');
         }
         return ['state' => $blocked ? 'blocked' : ($error ? 'error' : 'active'), 'blocked' => $blocked, 'rows' => $rows];
     }

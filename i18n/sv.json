@@ -22,5 +22,7 @@
   "tornevalldnsbl-result-unknown": "Okänt svar; blockerar inte",
   "tornevalldnsbl-result-listed": "Informationslistning; blockerar inte",
   "tornevalldnsbl-result-policy": "Dynamiskt intervall eller policylistning; blockerar inte",
-  "tornevalldnsbl-result-blocked": "Konfigurerad missbrukslistning; blockerar registrering"
+  "tornevalldnsbl-result-blocked": "Konfigurerad missbrukslistning; blockerar registrering",
+  "tornevalldnsbl-footer-misconfigured": "DNSBL-skydd: konfigurationsfel",
+  "tornevalldnsbl-summary-misconfigured": "DNSBL-skyddet är felkonfigurerat. Det hindrar för närvarande inte registrering."
 }

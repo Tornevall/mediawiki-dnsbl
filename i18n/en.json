@@ -22,5 +22,7 @@
   "tornevalldnsbl-result-unknown": "Unrecognized response; not blocking",
   "tornevalldnsbl-result-listed": "Informational listing; not blocking",
   "tornevalldnsbl-result-policy": "Dynamic/policy range; not blocking",
-  "tornevalldnsbl-result-blocked": "Configured abuse listing; blocks registration"
+  "tornevalldnsbl-result-blocked": "Configured abuse listing; blocks registration",
+  "tornevalldnsbl-footer-misconfigured": "DNSBL protection: configuration error",
+  "tornevalldnsbl-summary-misconfigured": "DNSBL protection is misconfigured. It does not currently prevent registration."
 }

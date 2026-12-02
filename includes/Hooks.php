@@ -11,7 +11,7 @@ final class Hooks {
         if ($key === 'places') {
             $footerItems['dnsbl'] = Html::element('a',
                 ['href' => SpecialPage::getTitleFor('DNSBLStatus')->getLocalURL()],
-                $skin->msg(Service::active($skin->getConfig()) ? 'tornevalldnsbl-footer-active' : 'tornevalldnsbl-footer-disabled')->text()
+                $skin->msg('tornevalldnsbl-footer-' . Service::configurationState($skin->getConfig()))->text()
             );
         }
     }
