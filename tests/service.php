@@ -89,4 +89,32 @@ namespace {
     $config->values['TornevallDNSBLResolver'] = '192.0.2.2';
     Service::inspect($config, '1.2.3.4', false, $lookup);
     check(count($calls) === 6, 'changed resolver invalidates lookup cache');
+
+    $config = new Config(array_replace($values, [
+        'TornevallDNSBLProviders' => [
+            ['name' => 'FraudBL Commerce', 'zone' => 'ecom.fraudbl.org',
+                'type' => 'tornevall', 'blockMask' => 8],
+        ],
+        'SecretKey' => '',
+    ]));
+    check(Service::configurationState($config) === 'active', 'commerce zone accepted');
+    $cases = [
+        [[], 'clear', false],
+        [['127.0.0.8'], 'blocked', true],
+        [['127.0.0.72'], 'blocked', true],
+        [['127.0.0.64'], 'listed', false],
+        [['127.0.0.32'], 'listed', false],
+        [['127.1.0.8'], 'unknown', false],
+        [null, 'error', false],
+    ];
+    foreach ($cases as $index => [$answers, $expectedState, $expectedBlocked]) {
+        $result = Service::inspect($config, '1.2.3.4', false,
+            static function ($name, $server) use ($answers) {
+                check($name === '4.3.2.1.ecom.fraudbl.org' && $server === '192.0.2.1',
+                    'commerce provider receives the reversed lookup via the configured resolver');
+                return $answers;
+            });
+        check($result['blocked'] === $expectedBlocked && $result['rows'][0]['state'] === $expectedState,
+            'commerce-only provider classification case ' . $index);
+    }
 }
