@@ -35,6 +35,26 @@ The codes shown are illustrative of a provider with separate abuse and PBL codes
 
 The Tornevall bitmask is documented in [DNSBL API](https://tools.tornevall.net/docs/dnsbl-api). The [WordPress implementation](https://github.com/Tornevall/tornevall-wp-dnsbl) was a behavior reference; no code was copied.
 
+## Optional commerce-only FraudBL provider
+
+To check the dedicated FraudBL commerce zone on registration, replace the
+provider list with the following example. The exact bitmask `8` permits blocking
+only for `IP_FRAUDCOMMERCE`, including when the fraud bit is combined with other
+flags. A non-fraud listing, an unfamiliar response, or a lookup error from this
+provider does not block. This is a read-only DNS lookup; the extension never
+publishes fraud listings. Use an authorized resolver under the service terms.
+
+```php
+$wgTornevallDNSBLProviders = [
+    ['name' => 'FraudBL Commerce', 'zone' => 'ecom.fraudbl.org',
+        'type' => 'tornevall', 'blockMask' => 8],
+];
+```
+
+This example replaces the default provider. Keep its entry as well if you still
+want the default phishing and non-mail abuse checks; fraud data can overlap
+between the two zones. The extension's default configuration is unchanged.
+
 ## DNS, privacy and exceptions
 
 Set `$wgTornevallDNSBLResolver` to a trusted recursive DNS resolver IP (IPv4 or IPv6). On Unix, the default is the first nameserver in /etc/resolv.conf. A missing resolver, timeout, malformed, truncated or aliased response fails open; this transport intentionally does not follow CNAMEs or retry over TCP. UDP port 53 must be reachable. Per-provider read timeout is clamped to 100–2000 ms; default worst-case read wait for four providers is 3 seconds. No public resolver is hardcoded. Use a resolver appropriate to each DNSBL's terms.
